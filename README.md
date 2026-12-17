@@ -182,6 +182,8 @@ The ORCID iD and the DOIs are sent. A contact address is sent too, only when one
 
 Requests are made one at a time, a moment apart. A refused or failed request is tried twice more, after 5 and 20 seconds.
 Crossref asks callers to give a contact address. One can be given in the environment variable `DEPOSIT_CHECK_MAILTO` (or the action's `mailto` input); none is built in.
+Whoever runs the tool calls these services under their own terms. ORCID's Public APIs Terms of Service allow non-commercial use only, and exclude use "in connection with any revenue-generating product or service". The MIT licence of this code grants nothing about those services.
+A report names what is missing in the records of the researcher whose iD is given. Running the tool on another person's iD, and publishing what it says, is the choice and the responsibility of the one who runs it.
 A DOI that cannot be read because of the network or an API is named in the report as such, not as a fault of the record.
 
 ## Limits
@@ -280,6 +282,9 @@ OpenAlex や Google Scholar などの索引、ORCID の自動更新、リポジ�
 - 月に一度の実行は、著者の業績の目録（cpsbvbng26-dotcom の `catalog.json`）にあるすべての DOI も読みます。前の報告から指摘が変わると、消えた指摘と新しい指摘を issue に書きます。リポジトリには何もコミットしません。
 - 依存はありません。Node.js の標準ライブラリだけで動きます。網に出ずに一分で試せる見本が `examples/` にあります。
 - どこにも何も書き込みません。送るのは ORCID iD と DOI です。連絡先は、与えたときだけ送ります。鍵もアカウントも要りません。
+
+道具を動かす人は、上のサービスを、それぞれの規約のもとで呼びます。ORCID の公開 API の利用規約は非営利の利用だけを認め、「in connection with any revenue-generating product or service」の利用を除いています。このコードの MIT のライセンスは、それらのサービスについて何も許しません。
+報告は、渡した ORCID iD の研究者の記録に欠けているものを挙げます。ほかの人の iD で道具を動かすことと、その報告を公にすることは、動かす人の判断と責任です。
 
 このリポジトリの issue で届いた個人の情報は、[免責事項](https://github.com/cpsbvbng26-dotcom/cpsbvbng26-dotcom/blob/main/DISCLAIMER.md#情報の扱い)の「情報の扱い」の節のとおりに扱います。その節は、このリポジトリを名指しています。
 利用の目的、2026-12-01 から不具合の報告の確かめが読むもの（書かれた ORCID iD と DOI。残しません）、開示・訂正・利用の停止・消去の求めを受ける所は、その節にあります。
