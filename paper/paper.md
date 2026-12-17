@@ -12,7 +12,7 @@ authors:
     orcid: 0009-0000-1406-0547
     affiliation: 1
 affiliations:
-  - name: ZEN University, Japan
+  - name: Independent Researcher, Japan
     index: 1
 date: 25 November 2026
 bibliography: paper.bib
@@ -128,6 +128,6 @@ Claude is not an author.
 # Acknowledgements
 
 deposit-check depends on the open APIs of ORCID, DataCite, Crossref, JaLC and OpenAlex.
-deposit-check is not a project of ZEN University, and the university does not endorse it.
+It runs on Node.js and its standard library alone, and it reads the metadata that repositories and their authors registered with DataCite, Crossref and JaLC.
 
 # References
