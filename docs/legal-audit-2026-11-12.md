@@ -220,6 +220,23 @@ Findings in this table: Error 1, Omission 2, Wording 1, No problem 1.
 
 No lawyer has reviewed this section.
 
+## 2026-12-17: the terms of the services, for others who run the tool
+
+The row "Calls to ORCID" above judged only the operator's own use: free, under MIT, and not part of a product that earns revenue.
+The tool is shared under MIT, so others may run it, in any setting.
+ORCID's Public APIs Terms of Service allow non-commercial use only, and exclude use "in connection with any revenue-generating product or service".
+The README said nothing of this to those who run the tool.
+It also did not say who answers for running the tool on another person's iD and publishing the report.
+
+| Place | Law and article | Requirements | Facts | Finding | Action |
+| --- | --- | --- | --- | --- | --- |
+| README, "What is sent where" and the Japanese section | ORCID Public APIs Terms of Service | Those who run the tool know that each service is called under its own terms | Not said. MIT could be read as covering the services | Omission | Added in both languages: the services are called under their own terms; ORCID allows non-commercial use only; MIT grants nothing about those services. A check pins the sentences, and each broken copy fails |
+| README, the same places | none (who answers) | The report names faults in a person's records | Not said who answers for running it on another person's iD and publishing the report | Omission | Added in both languages: that is the choice and the responsibility of the one who runs it |
+
+Findings in this table: Omission 2.
+
+No lawyer has reviewed this section.
+
 ## 2026-11-15：自動化を固める
 
 The tables above are kept as they were written.
@@ -237,23 +254,6 @@ The recommended rules for the branch `main` of the 13 repositories are set out i
 | The heartbeat and its mirror | none (the risk that is left) | The risk that is left is written down | The heartbeat of cpsbvbng26-dotcom, which watches the monthly run, and its mirror both run as GitHub Actions; if Actions stops for the account, both stop | No problem | No outside monitor is added, and the risk is recorded here. 2026-11-15 に利用者が決め、Claude が書きました (decided by the owner and written by Claude on 2026-11-15), because an outside monitor needs another account and money |
 
 Findings in this table: Error 1, Omission 2, No problem 1.
-
-No lawyer has reviewed this section.
-
-## 2026-12-17: the terms of the services, for others who run the tool
-
-The row "Calls to ORCID" above judged only the operator's own use: free, under MIT, and not part of a product that earns revenue.
-The tool is shared under MIT, so others may run it, in any setting.
-ORCID's Public APIs Terms of Service allow non-commercial use only, and exclude use "in connection with any revenue-generating product or service".
-The README said nothing of this to those who run the tool.
-It also did not say who answers for running the tool on another person's iD and publishing the report.
-
-| Place | Law and article | Requirements | Facts | Finding | Action |
-| --- | --- | --- | --- | --- | --- |
-| README, "What is sent where" and the Japanese section | ORCID Public APIs Terms of Service | Those who run the tool know that each service is called under its own terms | Not said. MIT could be read as covering the services | Omission | Added in both languages: the services are called under their own terms; ORCID allows non-commercial use only; MIT grants nothing about those services. A check pins the sentences, and each broken copy fails |
-| README, the same places | none (who answers) | The report names faults in a person's records | Not said who answers for running it on another person's iD and publishing the report | Omission | Added in both languages: that is the choice and the responsibility of the one who runs it |
-
-Findings in this table: Omission 2.
 
 No lawyer has reviewed this section.
 

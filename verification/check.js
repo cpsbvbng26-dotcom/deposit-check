@@ -547,17 +547,17 @@ const sink = () => { const s = { text: '', write: (t) => { s.text += t; } }; ret
   const stillPass = paperBreaks.filter(([, p, b, s]) => paperProblems(p, b, s).length === 0).map(([nm]) => nm);
   ok('break on purpose: the paper check fails on each of ' + paperBreaks.length + ' broken copies (sections, length, citations, titles, years, DOIs, records, numbers, disclosure)', stillPass.length === 0, stillPass.join(', '));
   /* 2026-11-12 (the third missed findings): the one affiliation was the university where the author is enrolled, with a sentence that
-   * the tool is not its project. 2026-12-17: at the operator's request, the one affiliation is Independent Researcher, Japan, and the paper
+   * the tool is not its project. 2026-12-17: at the operator's request, the one affiliation is Unaffiliated, Japan, and the paper
    * names no university anywhere (a name that need not be written is left out). Broken copies must fail. */
-  const AFFIL = 'affiliations:\n  - name: Independent Researcher, Japan\n    index: 1\n';
+  const AFFIL = 'affiliations:\n  - name: Unaffiliated, Japan\n    index: 1\n';
   const affilOk = (t) => {
     const head = /^---\n([\s\S]*?)\n---\n/.exec(t);
     return !!head && t.includes(AFFIL) && (head[1].match(/^  - name:/gm) || []).length === 2 && !/ZEN|[Uu]niversity/.test(t);
   };
-  const affilBreaks = [pmd.replace('  - name: Independent Researcher, Japan\n', '  - name: ZEN University, Japan\n'),
-    pmd.replace('  - name: Independent Researcher, Japan\n', '  - name: Independent Researcher, Japan\n    index: 1\n  - name: Independent\n'), pmd.replace(AFFIL, ''),
+  const affilBreaks = [pmd.replace('  - name: Unaffiliated, Japan\n', '  - name: ZEN University, Japan\n'),
+    pmd.replace('  - name: Unaffiliated, Japan\n', '  - name: Unaffiliated, Japan\n    index: 1\n  - name: Independent\n'), pmd.replace(AFFIL, ''),
     pmd.replace('# Acknowledgements\n', '# Acknowledgements\n\ndeposit-check is not a project of ZEN University.\n')];
-  ok('the one affiliation is Independent Researcher, Japan, and the paper names no university; broken copies fail',
+  ok('the one affiliation is Unaffiliated, Japan, and the paper names no university; broken copies fail',
     affilOk(pmd) && affilBreaks.every((b) => b !== pmd && !affilOk(b)));
 
   }
