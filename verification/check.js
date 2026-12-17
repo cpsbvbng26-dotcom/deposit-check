@@ -224,6 +224,22 @@ const sink = () => { const s = { text: '', write: (t) => { s.text += t; } }; ret
   ok('break on purpose: the heading “What to do” back, an earlier imperative text back for three rules, “Please”, “your”, an instruction after “Or”, the ORCID record without orcid.org, a text that names no record, a rule raised and left out, the note dropped, and the old words in the README (twice) and in the paper (' + whBroken.filter((b) => b.length).length + ' / ' + whBroken.length + ')',
     whBroken.every((b) => b.length > 0));
   ok('the DOI that could not be read is named, as the network’s fault, not the record’s', md.includes('Could not be read (the network or the API, not the record): 10.5072/broken.'));
+  /* 2026-12-17: the tool is shared under MIT, and others may run it. ORCID's Public APIs Terms of Service allow non-commercial use only
+   * (docs/legal-audit-2026-11-12.md, "Calls to ORCID"). The README says, in both languages, that the services are called under their own terms,
+   * that MIT grants nothing about them, and that running it on another person's iD and publishing the report is the runner's responsibility. */
+  {
+    const RT = read('README.md');
+    const NEED = ['Whoever runs the tool calls these services under their own terms.', 'in connection with any revenue-generating product or service',
+      'The MIT licence of this code grants nothing about those services.', "Running the tool on another person's iD, and publishing what it says, is the choice and the responsibility of the one who runs it.",
+      '道具を動かす人は、上のサービスを、それぞれの規約のもとで呼びます。', 'このコードの MIT のライセンスは、それらのサービスについて何も許しません。', 'ほかの人の iD で道具を動かすことと、その報告を公にすることは、動かす人の判断と責任です。'];
+    const missing = (t) => NEED.filter((w) => !t.includes(w));
+    ok('the README says, in English and Japanese, that the services are called under their own terms (ORCID: non-commercial only), that MIT grants nothing about them, and who answers for running it on another person\'s iD',
+      missing(RT).length === 0, missing(RT).join(' / '));
+    const brokenTerms = [RT.replace('Whoever runs the tool calls these services under their own terms.', ''), RT.replace('このコードの MIT のライセンスは、それらのサービスについて何も許しません。', ''),
+      RT.replace("Running the tool on another person's iD, and publishing what it says, is the choice and the responsibility of the one who runs it.", '')];
+    ok('break on purpose: dropping the terms sentence, the Japanese MIT sentence or the sentence on another person\'s iD fails (' + brokenTerms.length + ' ways)',
+      brokenTerms.every((t) => missing(t).length > 0));
+  }
   ok('a | in a title does not break the table', REP.markdown({ owner: null, works: [], records: new Map([['10.1/a', Object.assign({}, d200, { doi: '10.1/a', title: 'A | B' })]]) }, [{ rule: 'abstract-missing', severity: 'error', doi: '10.1/a', detail: 'x|y' }]).includes('A \\| B'));
   const js = JSON.parse(REP.json(ctx, all));
   ok('JSON: the same counts and findings', js.counts.error === c.error && js.findings.length === all.length && js.owner === OWNER);
