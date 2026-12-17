@@ -546,19 +546,18 @@ const sink = () => { const s = { text: '', write: (t) => { s.text += t; } }; ret
   ];
   const stillPass = paperBreaks.filter(([, p, b, s]) => paperProblems(p, b, s).length === 0).map(([nm]) => nm);
   ok('break on purpose: the paper check fails on each of ' + paperBreaks.length + ' broken copies (sections, length, citations, titles, years, DOIs, records, numbers, disclosure)', stillPass.length === 0, stillPass.join(', '));
-  /* 2026-11-12 (the third missed findings): the one affiliation is the university where the author is enrolled, as JOSS's
-   * guide to the paper asks for the authors and their affiliations, with no title; the body says in one sentence that the
-   * tool is not a project of the university and that the university does not endorse it. Broken copies must fail. */
-  const AFFIL = 'affiliations:\n  - name: ZEN University, Japan\n    index: 1\n';
-  const NOT_UNIV = 'deposit-check is not a project of ZEN University, and the university does not endorse it.';
+  /* 2026-11-12 (the third missed findings): the one affiliation was the university where the author is enrolled, with a sentence that
+   * the tool is not its project. 2026-12-17: at the operator's request, the one affiliation is Independent Researcher, Japan, and the paper
+   * names no university anywhere (a name that need not be written is left out). Broken copies must fail. */
+  const AFFIL = 'affiliations:\n  - name: Independent Researcher, Japan\n    index: 1\n';
   const affilOk = (t) => {
     const head = /^---\n([\s\S]*?)\n---\n/.exec(t);
-    const b = head ? t.slice(head[0].length).replace(/<!--[\s\S]*?-->/g, '') : '';
-    return !!head && t.includes(AFFIL) && (head[1].match(/^  - name:/gm) || []).length === 2 && b.replace(/\s+/g, ' ').includes(NOT_UNIV);
+    return !!head && t.includes(AFFIL) && (head[1].match(/^  - name:/gm) || []).length === 2 && !/ZEN|[Uu]niversity/.test(t);
   };
-  const affilBreaks = [pmd.replace('deposit-check is not a project', 'deposit-check is a project'), pmd.replace('the university does not endorse it.', 'the university endorses it.'),
-    pmd.replace('  - name: ZEN University, Japan\n', '  - name: ZEN University, Japan\n    index: 1\n  - name: Independent\n'), pmd.replace(AFFIL, '')];
-  ok('the one affiliation is ZEN University, Japan, and the body says that deposit-check is not a project of the university and is not endorsed by it; broken copies fail',
+  const affilBreaks = [pmd.replace('  - name: Independent Researcher, Japan\n', '  - name: ZEN University, Japan\n'),
+    pmd.replace('  - name: Independent Researcher, Japan\n', '  - name: Independent Researcher, Japan\n    index: 1\n  - name: Independent\n'), pmd.replace(AFFIL, ''),
+    pmd.replace('# Acknowledgements\n', '# Acknowledgements\n\ndeposit-check is not a project of ZEN University.\n')];
+  ok('the one affiliation is Independent Researcher, Japan, and the paper names no university; broken copies fail',
     affilOk(pmd) && affilBreaks.every((b) => b !== pmd && !affilOk(b)));
 
   }
