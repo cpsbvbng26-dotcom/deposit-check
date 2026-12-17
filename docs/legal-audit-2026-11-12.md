@@ -248,10 +248,14 @@ ORCID's Public APIs Terms of Service allow non-commercial use only, and exclude 
 The README said nothing of this to those who run the tool.
 It also did not say who answers for running the tool on another person's iD and publishing the report.
 
-| Item | Rule | Requirement | Finding | Assessment | Done |
+| Place | Law and article | Requirements | Facts | Finding | Action |
 | --- | --- | --- | --- | --- | --- |
 | README, "What is sent where" and the Japanese section | ORCID Public APIs Terms of Service | Those who run the tool know that each service is called under its own terms | Not said. MIT could be read as covering the services | Omission | Added in both languages: the services are called under their own terms; ORCID allows non-commercial use only; MIT grants nothing about those services. A check pins the sentences, and each broken copy fails |
 | README, the same places | none (who answers) | The report names faults in a person's records | Not said who answers for running it on another person's iD and publishing the report | Omission | Added in both languages: that is the choice and the responsibility of the one who runs it |
+
+Findings in this table: Omission 2.
+
+No lawyer has reviewed this section.
 
 ## Laws checked
 
