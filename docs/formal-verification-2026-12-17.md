@@ -14,13 +14,13 @@
 - PVS 8.1.6、ACL2、Mizar、Metamath（set.mm）で、識別子の一致と等しさの
   同値を含む核 12 定理をそれぞれ証明しました。
 - F* 2026.12.06 で、仕様核 14 補題のすべての検証条件を discharge しました。
-- SPARK（GNATprove FSF 16.2.0）で、仕様核の 16 checks をすべて証明しました。
+- SPARK（GNATprove FSF 16.2.0）で、仕様核の検査をすべて証明しました。
 - Frama-C/WP 26.1 では、49 goals のうち 47 goals を証明し、2 goals が
   Unknown のまま未証明です。未証明の 2 goals は errata の項目に関する
   もので、識別子の項目は証明できています。
 - CBMC 6.11.0 の有界モデル検査で、36 properties がすべて成功しました。
   有界の範囲の外の一般保証ではありません。
-- KLEE 3.2 の記号実行で、assert 14 件にエラーはなく、30,720 paths が
+- KLEE 3.2 の記号実行で、assert のどれにもエラーはなく、30,720 paths が
   完了しました。KLEE は記号実行であり、演繹的な証明ではありません。
 - Lean 4 の [lean-all-papers](https://github.com/cpsbvbng26-dotcom/lean-all-papers)
   の `LeanAllPapers.SoftwareSpecs` でも、識別子の一致と不一致を形式化して
